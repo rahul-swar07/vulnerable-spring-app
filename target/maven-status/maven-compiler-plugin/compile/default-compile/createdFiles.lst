@@ -1,6 +1,0 @@
-com/example/vulnerability/repository/UserRepository.class
-com/example/vulnerability/model/User.class
-com/example/vulnerability/VulnerabilityDemoApplication.class
-com/example/vulnerability/config/SecurityConfig.class
-com/example/vulnerability/controller/UserController.class
-com/example/vulnerability/service/UserService.class
