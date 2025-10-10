@@ -55,6 +55,8 @@ EOF
 
 qwen -y -a --prompt "$prompt"
 
+create_pull_request
+
 # Function to create pull request
 create_pull_request() {
     local package_name="$1"
