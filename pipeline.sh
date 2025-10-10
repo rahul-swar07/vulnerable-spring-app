@@ -14,7 +14,7 @@ create_pull_request() {
     CURRENT_BRANCH=$(git branch --show-current)
 
     # Get main branch name
-    MAIN_BRANCH=$(git symbolic-ref refs/remotes/origin/HEAD | sed 's@^refs/remotes/origin/@@' 2>/dev/null) || MAIN_BRANCH="main"
+    MAIN_BRANCH="develop"
 
     # Create PR title and body
     PR_TITLE="Upgrade $package_name from $current_version to $fixed_version"
