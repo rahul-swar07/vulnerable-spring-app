@@ -2,6 +2,19 @@
 
 # Usage: ./check_dependency_upgrade.sh <package_name> <current_version> <fixed_version>
 
+# --- Helper functions ---
+print_status() {
+    echo -e "\033[1;34m[INFO]\033[0m $1"
+}
+
+print_success() {
+    echo -e "\033[1;32m[SUCCESS]\033[0m $1"
+}
+
+print_error() {
+    echo -e "\033[1;31m[ERROR]\033[0m $1"
+}
+
 # Function to create pull request
 create_pull_request() {
     local package_name="$1"
