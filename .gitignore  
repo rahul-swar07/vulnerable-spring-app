@@ -35,3 +35,6 @@ build/
 trivy-report.json
 dependency-check-report.html
 *.log
+
+### SHELL ###
+pipeline.sh
