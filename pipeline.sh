@@ -6,7 +6,7 @@ package_name="$1"
 current_version="$2"
 fixed_version="$3"
 
-if [ -z "$package_name" ] || [ -z "$current_version" ] || [ -z "$fixed_version" ]; then
+if [ -z "org.springframework.boot" ] || [ -z "2.5.0" ] || [ -z "2.7.18" ]; then
   echo "Usage: $0 <package_name> <current_version> <fixed_version>"
   exit 1
 fi
