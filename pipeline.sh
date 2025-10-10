@@ -23,31 +23,40 @@ create_pull_request() {
 
     print_status "Creating pull request..."
 
-    # Get current branch (should be our new branch)
+    # Get the current branch (assumes you're already on a feature branch)
     CURRENT_BRANCH=$(git branch --show-current)
+    if [ -z "$CURRENT_BRANCH" ]; then
+        print_error "Failed to get current branch"
+        return 1
+    fi
+    print_status "Current branch: $CURRENT_BRANCH"
 
     # Get main branch name
     MAIN_BRANCH="develop"
 
-    # Create PR title and body
-    PR_TITLE="Upgrade $package_name from $current_version to $fixed_version"
+    # --- Stage, commit, and push changes ---
+    git add . || { print_error "git add failed"; return 1; }
 
+    git commit -m "Upgrade $package_name from $current_version to $fixed_version" || {
+        print_status "No changes to commit, continuing..."
+    }
+
+    git push origin "$CURRENT_BRANCH" || { print_error "Failed to push branch $CURRENT_BRANCH"; return 1; }
+
+    # --- PR Creation ---
+    PR_TITLE="Upgrade $package_name from $current_version to $fixed_version"
     PR_BODY="## Dependency Upgrade
 
 This PR upgrades the \`$package_name\` dependency from version \`$current_version\` to \`$fixed_version\`.
 
 ### Changes Made
 - ✅ Updated dependency version in configuration files
-- ✅ Fixed any compilation issues and breaking changes
+- ✅ Fixed compilation issues and breaking changes
 - ✅ Verified project builds successfully
 - ✅ Confirmed tests pass with the new version
 
 ### Automated Process
-This upgrade was performed using an automated process with Qwen CLI assistance to:
-- Analyze the codebase for dependency usage
-- Identify and fix breaking changes
-- Ensure compilation and tests pass
-- Create this pull request
+This upgrade was performed using Qwen CLI assistance.
 
 ### Testing
 - [x] Project compiles successfully
@@ -55,26 +64,26 @@ This upgrade was performed using an automated process with Qwen CLI assistance t
 - [x] No breaking changes detected
 
 ### Security & Dependencies
-Upgrading to version \`$fixed_version\` may include security patches and bug fixes. Please review the changelog for detailed information about the changes in this version.
+Upgrading to version \`$fixed_version\` may include security patches and bug fixes.
 
 ---
 *This PR was created automatically by the dependency upgrade script.*"
 
-    # Create the pull request
-    if gh pr create         --title "$PR_TITLE"         --body "$PR_BODY"         --base "$MAIN_BRANCH"         --head "$CURRENT_BRANCH"         --assignee "@me"; then
+    if gh pr create \
+        --title "$PR_TITLE" \
+        --body "$PR_BODY" \
+        --base "$MAIN_BRANCH" \
+        --head "$CURRENT_BRANCH" \
+        --assignee "@me"; then
 
         print_success "Pull request created successfully!"
-
-        # Get the PR URL
         PR_URL=$(gh pr view --json url -q .url)
         print_success "Pull request URL: $PR_URL"
 
-        # Optionally open in browser
+        # Open PR in browser
         if command -v xdg-open &> /dev/null; then
-            print_status "Opening PR in browser..."
             xdg-open "$PR_URL"
         elif command -v open &> /dev/null; then
-            print_status "Opening PR in browser..."
             open "$PR_URL"
         fi
 
