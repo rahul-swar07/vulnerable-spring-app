@@ -2,61 +2,6 @@
 
 # Usage: ./check_dependency_upgrade.sh <package_name> <current_version> <fixed_version>
 
-package_name="org.springframework.boot"
-current_version="2.5.0"
-fixed_version="2.7.18"
-
-if [ -z $package_name ] || [ -z $current_version ] || [ -z $fixed_version ]; then
-  echo "Usage: $0 <package_name> <current_version> <fixed_version>"
-  exit 1
-fi
-
-# Build the prompt dynamically
-prompt=$(cat <<EOF
-You are a senior software engineer tasked with upgrading the dependency '$package_name' from version $current_version to $fixed_version in this project.
-
-#Please perform the following tasks:
-#
-#1. ANALYZE THE PROJECT STRUCTURE:
-#   - Examine the codebase to understand how '$package_name' is being used
-#   - Identify all files that import or use this dependency
-#   - Check the project type and build configuration
-#
-#2. UPGRADE THE DEPENDENCY:
-#   - Update the dependency version in the appropriate configuration file (package.json, pom.xml, build.gradle, etc.)
-#   - For Node.js projects: Update package.json and run appropriate install command
-#   - For Maven projects: Update pom.xml version
-#   - For Gradle projects: Update build.gradle version
-#   - For Python projects: Update requirements.txt or setup.py
-#
-#3. CHECK FOR COMPILATION ISSUES:
-#   - Attempt to build/compile the project after the upgrade
-#   - For Node.js: Run npm install/yarn install and npm run build (if build script exists)
-#   - For Maven: Run mvn compile or mvn package
-#   - For Gradle: Run gradle build or gradle compileJava
-#   - For Python: Check for import errors and dependency conflicts
-#
-#4. IDENTIFY AND FIX BREAKING CHANGES:
-#   - If compilation fails, analyze the error messages
-#   - Research breaking changes between $current_version and $fixed_version
-#   - Update code to handle API changes, deprecated methods, or new requirements
-#   - Fix import statements, method signatures, or configuration changes as needed
-#
-#5. RUN TESTS:
-#   - Execute the project's test suite to ensure functionality is preserved
-#   - Fix any test failures related to the dependency upgrade
-#
-#6. VALIDATE THE CHANGES:
-#   - Ensure the project builds successfully
-#   - Verify that existing functionality still works
-#   - Check that the upgrade doesn't introduce security vulnerabilities
-EOF
-)
-
-qwen -y -a --prompt "$prompt"
-
-create_pull_request
-
 # Function to create pull request
 create_pull_request() {
     local package_name="$1"
@@ -125,3 +70,58 @@ Upgrading to version \`$fixed_version\` may include security patches and bug fix
         return 1
     fi
 }
+
+package_name="org.springframework.boot"
+current_version="2.5.0"
+fixed_version="2.7.18"
+
+if [ -z $package_name ] || [ -z $current_version ] || [ -z $fixed_version ]; then
+  echo "Usage: $0 <package_name> <current_version> <fixed_version>"
+  exit 1
+fi
+
+# Build the prompt dynamically
+prompt=$(cat <<EOF
+You are a senior software engineer tasked with upgrading the dependency '$package_name' from version $current_version to $fixed_version in this project.
+
+#Please perform the following tasks:
+#
+#1. ANALYZE THE PROJECT STRUCTURE:
+#   - Examine the codebase to understand how '$package_name' is being used
+#   - Identify all files that import or use this dependency
+#   - Check the project type and build configuration
+#
+#2. UPGRADE THE DEPENDENCY:
+#   - Update the dependency version in the appropriate configuration file (package.json, pom.xml, build.gradle, etc.)
+#   - For Node.js projects: Update package.json and run appropriate install command
+#   - For Maven projects: Update pom.xml version
+#   - For Gradle projects: Update build.gradle version
+#   - For Python projects: Update requirements.txt or setup.py
+#
+#3. CHECK FOR COMPILATION ISSUES:
+#   - Attempt to build/compile the project after the upgrade
+#   - For Node.js: Run npm install/yarn install and npm run build (if build script exists)
+#   - For Maven: Run mvn compile or mvn package
+#   - For Gradle: Run gradle build or gradle compileJava
+#   - For Python: Check for import errors and dependency conflicts
+#
+#4. IDENTIFY AND FIX BREAKING CHANGES:
+#   - If compilation fails, analyze the error messages
+#   - Research breaking changes between $current_version and $fixed_version
+#   - Update code to handle API changes, deprecated methods, or new requirements
+#   - Fix import statements, method signatures, or configuration changes as needed
+#
+#5. RUN TESTS:
+#   - Execute the project's test suite to ensure functionality is preserved
+#   - Fix any test failures related to the dependency upgrade
+#
+#6. VALIDATE THE CHANGES:
+#   - Ensure the project builds successfully
+#   - Verify that existing functionality still works
+#   - Check that the upgrade doesn't introduce security vulnerabilities
+EOF
+)
+
+qwen -y -a --prompt "$prompt"
+
+create_pull_request
