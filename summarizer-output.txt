@@ -1,0 +1,11 @@
+This is a deliberately vulnerable Spring Boot application designed for security testing. The codebase contains multiple security vulnerabilities across various areas:
+
+1. **Dependency Vulnerabilities** - Uses outdated/known vulnerable versions of Jackson, Log4j, and SnakeYAML
+2. **SQL Injection** - Direct string concatenation in database queries in both the controller and repository layers
+3. **Authentication/Authorization Issues** - CSRF disabled, all endpoints permit-all, basic auth with default credentials, sensitive actuator endpoints exposed
+4. **Deserialization Vulnerabilities** - Unsafe handling of user input objects
+5. **Path Traversal** - File reading without proper validation allows directory traversal
+6. **Information Disclosure** - Stack traces exposed in error responses, debug logging enabled in production
+7. **Data Security** - Plain text password storage, H2 console exposed in production
+
+The application appears to be intentionally designed with these vulnerabilities for educational purposes to demonstrate common security weaknesses in Spring Boot applications.
