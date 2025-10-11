@@ -42,3 +42,4 @@ trivy-pipeline.sh
 
 model-process-output.txt
 self_reflective_memory.json
+summarizer-output.txt
