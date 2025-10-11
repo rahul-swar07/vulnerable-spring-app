@@ -38,3 +38,4 @@ dependency-check-report.html
 
 ### SHELL ###
 pipeline.sh
+trivy-pipeline.sh
