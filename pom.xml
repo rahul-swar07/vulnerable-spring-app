@@ -8,8 +8,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <!-- VULNERABILITY: Using older Spring Boot version with known vulnerabilities -->
-        <version>2.5.0</version>
+        <version>3.3.0</version>
         <relativePath/>
     </parent>
 
@@ -22,9 +21,8 @@
     <description>Intentionally vulnerable Spring Boot application for security testing</description>
 
     <properties>
-        <java.version>11</java.version>
-        <!-- VULNERABILITY: Using vulnerable log4j version -->
-        <log4j.version>2.14.1</log4j.version>
+        <java.version>17</java.version>
+        <tomcat.version>11.0.3</tomcat.version>
     </properties>
 
     <dependencies>
@@ -53,27 +51,6 @@
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>
             <scope>runtime</scope>
-        </dependency>
-
-        <!-- VULNERABILITY: Using vulnerable Jackson version -->
-        <dependency>
-            <groupId>com.fasterxml.jackson.core</groupId>
-            <artifactId>jackson-databind</artifactId>
-            <version>2.12.0</version>
-        </dependency>
-
-        <!-- VULNERABILITY: Using vulnerable log4j version -->
-        <dependency>
-            <groupId>org.apache.logging.log4j</groupId>
-            <artifactId>log4j-core</artifactId>
-            <version>${log4j.version}</version>
-        </dependency>
-
-        <!-- VULNERABILITY: Using vulnerable snakeyaml version -->
-        <dependency>
-            <groupId>org.yaml</groupId>
-            <artifactId>snakeyaml</artifactId>
-            <version>1.27</version>
         </dependency>
 
         <!-- Test dependencies -->
