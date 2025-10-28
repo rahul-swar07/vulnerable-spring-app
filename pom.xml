@@ -9,7 +9,7 @@
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
         <!-- VULNERABILITY: Using older Spring Boot version with known vulnerabilities -->
-        <version>2.5.0</version>
+        <version>3.0.0</version>
         <relativePath/>
     </parent>
 
@@ -22,7 +22,7 @@
     <description>Intentionally vulnerable Spring Boot application for security testing</description>
 
     <properties>
-        <java.version>11</java.version>
+        <java.version>17</java.version>
         <!-- VULNERABILITY: Using vulnerable log4j version -->
         <log4j.version>2.14.1</log4j.version>
     </properties>
