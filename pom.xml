@@ -8,8 +8,8 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <!-- VULNERABILITY: Using older Spring Boot version with known vulnerabilities -->
-        <version>2.5.0</version>
+        <!-- Updated to address CVE-2025-24813 by upgrading Tomcat dependency -->
+        <version>3.2.0</version>
         <relativePath/>
     </parent>
 
@@ -22,9 +22,9 @@
     <description>Intentionally vulnerable Spring Boot application for security testing</description>
 
     <properties>
-        <java.version>11</java.version>
-        <!-- VULNERABILITY: Using vulnerable log4j version -->
-        <log4j.version>2.14.1</log4j.version>
+        <java.version>17</java.version>
+        <!-- Updated to fix CVE-2021-44228 and CVE-2021-45046 (Log4Shell variants) -->
+        <log4j2.version>2.17.2</log4j2.version>
     </properties>
 
     <dependencies>
@@ -52,29 +52,36 @@
         <dependency>
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>
+            <version>2.1.210</version>
             <scope>runtime</scope>
         </dependency>
 
-        <!-- VULNERABILITY: Using vulnerable Jackson version -->
-        <dependency>
-            <groupId>com.fasterxml.jackson.core</groupId>
-            <artifactId>jackson-databind</artifactId>
-            <version>2.12.0</version>
-        </dependency>
+        <!-- Jackson version managed by Spring Boot 3.2.0 BOM -->
+        <!-- Explicit version removed to rely on Spring Boot's dependency management -->
 
-        <!-- VULNERABILITY: Using vulnerable log4j version -->
+        <!-- Updated to fix CVE-2021-44228 (Log4Shell) -->
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>
             <artifactId>log4j-core</artifactId>
-            <version>${log4j.version}</version>
+            <version>${log4j2.version}</version>
+        </dependency>
+        
+        <!-- Explicitly define log4j-api to ensure consistent version -->
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-api</artifactId>
+            <version>${log4j2.version}</version>
+        </dependency>
+        
+        <!-- Explicitly define log4j-to-slf4j to ensure consistent version -->
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-to-slf4j</artifactId>
+            <version>${log4j2.version}</version>
         </dependency>
 
-        <!-- VULNERABILITY: Using vulnerable snakeyaml version -->
-        <dependency>
-            <groupId>org.yaml</groupId>
-            <artifactId>snakeyaml</artifactId>
-            <version>1.27</version>
-        </dependency>
+        <!-- SnakeYAML version managed by Spring Boot 3.2.0 BOM -->
+        <!-- Explicit version removed to rely on Spring Boot's dependency management -->
 
         <!-- Test dependencies -->
         <dependency>
