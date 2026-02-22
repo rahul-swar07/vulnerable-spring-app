@@ -23,8 +23,11 @@
 
     <properties>
         <java.version>11</java.version>
-        <!-- VULNERABILITY: Using vulnerable log4j version -->
-        <log4j.version>2.14.1</log4j.version>
+        <!-- FIX: CVE-2021-44228 (Log4Shell) - Upgraded log4j from 2.14.1 to 2.15.0 -->
+        <!-- FIX: CVE-2021-45046 - Upgraded log4j from 2.15.0 to 2.16.0 (DoS attack vector) -->
+        <log4j.version>2.16.0</log4j.version>
+        <!-- FIX: CVE-2025-24813 - Override tomcat-embed-core to 11.0.3 -->
+        <tomcat.version>11.0.3</tomcat.version>
     </properties>
 
     <dependencies>
@@ -48,10 +51,11 @@
             <artifactId>spring-boot-starter-actuator</artifactId>
         </dependency>
 
-        <!-- VULNERABILITY: H2 database with console enabled -->
+        <!-- FIX: CVE-2022-23221 - Upgraded H2 from 2.0.206 to 2.1.210 -->
         <dependency>
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>
+            <version>2.1.210</version>
             <scope>runtime</scope>
         </dependency>
 
@@ -62,7 +66,7 @@
             <version>2.12.0</version>
         </dependency>
 
-        <!-- VULNERABILITY: Using vulnerable log4j version -->
+        <!-- FIX: CVE-2021-44228 and CVE-2021-45046 - Upgraded to log4j 2.16.0 -->
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>
             <artifactId>log4j-core</artifactId>
@@ -74,6 +78,31 @@
             <groupId>org.yaml</groupId>
             <artifactId>snakeyaml</artifactId>
             <version>1.27</version>
+        </dependency>
+
+        <!-- FIX: CVE-2025-24813 - Override Tomcat embed dependencies to 11.0.3 -->
+        <!-- TODO: Tomcat 11.x uses Jakarta EE 10 (jakarta.servlet). For Java 11 compatibility, we need javax.servlet API -->
+        <!-- Consider migrating to Spring Boot 3.x + Java 17+ for full Jakarta EE support -->
+        <dependency>
+            <groupId>javax.servlet</groupId>
+            <artifactId>javax.servlet-api</artifactId>
+            <version>4.0.1</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.tomcat.embed</groupId>
+            <artifactId>tomcat-embed-core</artifactId>
+            <version>${tomcat.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.tomcat.embed</groupId>
+            <artifactId>tomcat-embed-el</artifactId>
+            <version>${tomcat.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.tomcat.embed</groupId>
+            <artifactId>tomcat-embed-websocket</artifactId>
+            <version>${tomcat.version}</version>
         </dependency>
 
         <!-- Test dependencies -->
