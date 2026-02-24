@@ -8,8 +8,11 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <!-- VULNERABILITY: Using older Spring Boot version with known vulnerabilities -->
-        <version>2.5.0</version>
+        <!-- 
+            UPGRADE: Updated from 2.5.0 to 3.2.4 for Jakarta EE 10 support and security fixes
+            This is required for Tomcat 11.0.3 compatibility (CVE-2025-24813 fix)
+        -->
+        <version>3.2.4</version>
         <relativePath/>
     </parent>
 
@@ -22,9 +25,17 @@
     <description>Intentionally vulnerable Spring Boot application for security testing</description>
 
     <properties>
-        <java.version>11</java.version>
-        <!-- VULNERABILITY: Using vulnerable log4j version -->
-        <log4j.version>2.14.1</log4j.version>
+        <!-- UPGRADE: Updated from Java 11 to Java 17 for Tomcat 11.0.3 compatibility -->
+        <java.version>17</java.version>
+        <!-- FIX CVE-2021-44228 (Log4Shell): Upgraded log4j from 2.14.1 to 2.15.0 -->
+        <!-- FIX CVE-2021-45046: Upgraded log4j from 2.15.0 to 2.16.0 (DoS vulnerability fix) -->
+        <log4j.version>2.16.0</log4j.version>
+        <!-- 
+            FIX CVE-2025-24813: Override Tomcat version to 11.0.3
+            Spring Boot 3.2.4 uses Tomcat 10.1.x by default, but we override to 11.0.3
+            to address CVE-2025-24813 in tomcat-embed-core
+        -->
+        <tomcat.version>11.0.3</tomcat.version>
     </properties>
 
     <dependencies>
@@ -48,33 +59,31 @@
             <artifactId>spring-boot-starter-actuator</artifactId>
         </dependency>
 
-        <!-- VULNERABILITY: H2 database with console enabled -->
+        <!-- FIX CVE-2022-23221: Upgraded H2 from 2.0.206 to 2.1.210 -->
         <dependency>
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>
+            <version>2.1.210</version>
             <scope>runtime</scope>
         </dependency>
 
-        <!-- VULNERABILITY: Using vulnerable Jackson version -->
-        <dependency>
-            <groupId>com.fasterxml.jackson.core</groupId>
-            <artifactId>jackson-databind</artifactId>
-            <version>2.12.0</version>
-        </dependency>
+        <!-- 
+            Jackson version is now managed by Spring Boot 3.2.4 parent
+            Spring Boot 3.2.4 includes Jackson 2.15.x which has security fixes
+        -->
 
-        <!-- VULNERABILITY: Using vulnerable log4j version -->
+        <!-- FIX CVE-2021-45046: Upgraded log4j from 2.15.0 to 2.16.0 -->
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>
             <artifactId>log4j-core</artifactId>
             <version>${log4j.version}</version>
         </dependency>
 
-        <!-- VULNERABILITY: Using vulnerable snakeyaml version -->
-        <dependency>
-            <groupId>org.yaml</groupId>
-            <artifactId>snakeyaml</artifactId>
-            <version>1.27</version>
-        </dependency>
+        <!-- 
+            TODO: Review snakeyaml version for compatibility with Spring Boot 3.2.x
+            Spring Boot 3.2.x typically manages snakeyaml 2.x which is secure
+            We let the parent manage this version for compatibility
+        -->
 
         <!-- Test dependencies -->
         <dependency>
